@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hasan Al Banna | Videographer, Video Editor, Graphic Designer</title>
+<meta name="description" content="Portofolio Hasan Al Banna, videographer, video editor, dan graphic designer asal Kudus. Video umroh, perjalanan, dan acara dari Indonesia dan Arab Saudi.">
+<meta name="claude:search" content="Website portofolio profesional Hasan Al Banna, videographer, video editor, dan graphic designer untuk umroh, perjalanan, dan acara. Latar biru gelap dengan cahaya biru elektrik dan judul besar PORT Folio. Berisi tentang saya, karya video per kategori, desain grafis, presentasi tiga negara, software, pendidikan, pengalaman, klien, sertifikat, wisuda, dan kontak.">
+<meta property="og:title" content="Hasan Al Banna | Videographer, Video Editor, Graphic Designer">
+<meta property="og:description" content="Video umroh, perjalanan, dan acara dari Indonesia dan Arab Saudi.">
+<!-- Setelah deploy, ganti jadi alamat lengkap, contoh: https://namakamu.vercel.app/gambar/bagikan.jpg -->
+<meta property="og:image" content="gambar/bagikan.jpg">
+<meta name="theme-color" content="#04050d">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="preload" href="font/archivo-lebar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/archivo-tebal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cahaya.css">
+<script>document.documentElement.className = 'js'</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8f9dff" stop-opacity=".1"/><stop offset=".45" stop-color="#4a63ff" stop-opacity=".5"/><stop offset="1" stop-color="#1238ff" stop-opacity=".95"/></linearGradient>
+  <symbol id="logo" viewBox="-2 -2 302.6 493.2"><path class="l-badan" d="M170.4 0L170.4 422.6L250 378.9L250 155L236 148L234.2 361.6L187.4 392.6L188 62.8L278.8 115.8A40 40 0 0 1 298.6 150.4L298.6 388.0A33 33 0 0 1 282.2 416.5L165.0 484.5A34 34 0 0 1 131.1 484.6L13.1 417.5A26 26 0 0 1 0.0 394.9L0.0 133.2A25 25 0 0 1 8.3 114.5L47.6 79.4L47.6 379.6L61.2 386.4L61.2 279.3L107.4 308.3L109.8 413.6L124 422.4L125.4 236.4L61.2 202.6L61.2 147L126 177.8L126 79.4L110.2 89.8L110.2 150L61.2 126.6L61.2 74.2A21 21 0 0 1 71.8 56.0Z"/><path class="l-aksen" d="M62.0 231.6A5 5 0 0 1 69.5 227.2L101.4 245.2A12 12 0 0 1 107.5 255.6L107.5 286.2A3 3 0 0 1 103.0 288.8L65.9 266.9A8 8 0 0 1 62.0 260.0Z"/></symbol></defs></svg>
+
+<header class="nav" id="nav">
+  <a class="merek" href="#beranda" aria-label="Kembali ke atas"><img src="ikon.svg" alt="" width="42" height="42"><span id="merek"></span></a>
+  <nav id="menu" aria-label="Menu utama">
+    <a href="#tentang">Tentang</a><a href="#karya">Karya</a><a href="#keahlian">Software</a><a href="#pengalaman">Pengalaman</a><a href="#sertifikat">Sertifikat</a>
+    <a class="tombol kecil" href="#kontak">Hubungi saya</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<main id="isi"></main>
+
+<dialog id="lihat" aria-label="Detail karya">
+  <div class="lh-media" id="lhMedia"></div>
+  <div class="lh-info"><h3 id="lhJudul"></h3><p id="lhKet"></p>
+    <a class="tombol kecil" id="lhDrive" target="_blank" rel="noopener" hidden>Tonton lengkap di Google Drive</a>
+    <div class="lh-aksi"><button class="bulat" id="lhPrev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="bulat" id="lhNext" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="tombol garis kecil" id="lhTutup">Tutup</button></div>
+  </div>
+</dialog>
+
+<noscript><p style="padding:120px 24px;text-align:center">Aktifkan JavaScript untuk melihat portofolio ini.</p></noscript>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
