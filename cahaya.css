@@ -308,7 +308,6 @@ dialog{background:linear-gradient(160deg,#10309e,#0a1a5c 45%,#070f38)}
 }
 /* HP posisi tidur: foto lebih kecil supaya isi cepat terlihat */
 @media(max-width:980px) and (max-height:480px){.orang{width:min(62vw,520px)}.hero .wadah{--fw:min(62vw,520px)}.judul{margin-top:84px}.tebar{--y:calc(84px + var(--tj))}}
-@media(prefers-reduced-motion:reduce){.pita>div{animation:none}}
 
 /* ---------- website dan game ---------- */
 .situs .wadah{position:relative}
@@ -330,3 +329,18 @@ dialog{background:linear-gradient(160deg,#10309e,#0a1a5c 45%,#070f38)}
 .gabung :is(img,video){display:block;width:100%;height:100%;object-fit:cover}.hape :is(img,video){border-radius:clamp(14px,2.15vw,29px);background:#0a1226}
 @media(max-width:980px){.l-situs{background:linear-gradient(#030716,#071a63 30%,#0b30b4 74%,#050d3c 92%,#030716)}.l-situs .surya{right:auto;left:50%;top:auto;bottom:-6vw;width:120vw;margin-left:-60vw;opacity:.62}.l-situs .bola{display:none}.rupa{grid-template-columns:minmax(0,1fr);gap:44px;max-width:640px;margin-inline:auto}}
 @media(max-width:560px){.jati{gap:15px}.jati .lambang{width:74px;height:74px;border-radius:18px}.jati p{font-size:1rem;margin-top:5px}.cerita .isi{font-size:1.06rem;margin-top:20px}.cerita .aksi .tombol{width:100%}.cerita .aksi span{width:100%;text-align:center}}
+
+/* efek animasi perangkat dimatikan: elemen tetap muncul dengan memudar dan menajam, tanpa bergeser atau membesar */
+@media(prefers-reduced-motion:reduce){
+ .pita>div,.bola,.siap .tunjuk svg,.siap .tunjuk b{animation:none!important}
+ @keyframes kabur{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+ @keyframes kaburhp{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:blur(0)}}
+ @keyframes lenting{from{scale:1}to{scale:1}}
+ @keyframes huruf{from{opacity:0;filter:blur(24px)}to{opacity:1;filter:blur(0)}}
+ @keyframes folio{from{scale:1}to{scale:1}}
+ @keyframes lampu{0%{opacity:0;filter:blur(14px) brightness(0)}42%{opacity:1;filter:blur(0) brightness(.1)}55%{filter:blur(0) brightness(.16)}100%{opacity:1;filter:blur(0) brightness(1)}}
+ @keyframes sebar{from{opacity:0}}
+ @keyframes titik{from{opacity:0}}
+ @keyframes datang{from{opacity:0}to{opacity:1}}
+ @keyframes dlg{from{opacity:0}}
+}

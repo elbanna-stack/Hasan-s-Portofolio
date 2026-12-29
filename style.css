@@ -275,4 +275,4 @@ dialog::backdrop{background:#02030acc;backdrop-filter:blur(14px);-webkit-backdro
 /* di HP blur lebih kecil supaya tetap ringan */
 @keyframes kaburhp{from{opacity:0;filter:blur(9px);transform:translateY(.5em)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes jelashp{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:blur(0)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -4,6 +4,8 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tautan = u => /^(https?:|mailto:|#)/.test(u) ? esc(u) : '#';
+  // tenang = pengunjung mematikan efek animasi di perangkatnya. Video, pop in, dan blur in tetap jalan (versi lembut);
+  // yang dimatikan hanya gerakan besar: pita berjalan, paralaks, dan kartu yang miring mengikuti kursor.
   const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches, akar = document.documentElement;
 
   const ik = {
@@ -135,7 +137,6 @@
   const beres = el => { el.classList.remove('masuk'); el.classList.add('beres'); };
   function masuk(el, d = 0) {
     if (el.classList.contains('masuk') || el.classList.contains('beres')) return; intip.unobserve(el);
-    if (tenang) return beres(el);
     el.style.setProperty('--d', d + 'ms'); $$('.w', el).forEach((w, i) => w.style.setProperty('--j', i)); el.classList.add('masuk', 'hidup');
     setTimeout(beres, d + 1500 + $$('.w', el).length * 70, el);
   }
@@ -180,7 +181,7 @@
   /* ---------- video hanya berputar saat terlihat ---------- */
   // Sebagian HP (mode hemat baterai) menolak putar otomatis: videonya dicoba lagi pada sentuhan pertama.
   const tampak = new Set(), mainkan = v => { v.muted = true; v.play().catch(() => {}); };
-  const putar = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !tenang) { tampak.add(e.target); mainkan(e.target); } else { tampak.delete(e.target); e.target.pause(); } }), { threshold: .2 });
+  const putar = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tampak.add(e.target); mainkan(e.target); } else { tampak.delete(e.target); e.target.pause(); } }), { threshold: .2 });
   $$('#isi video').forEach(v => { v.muted = v.defaultMuted = true; putar.observe(v); });
   const lanjut = () => { if (!document.hidden) tampak.forEach(v => { if (v.paused) mainkan(v); }); };
   addEventListener('touchend', lanjut, { passive: true }); addEventListener('click', lanjut); document.addEventListener('visibilitychange', lanjut);
@@ -188,7 +189,7 @@
   /* ---------- slide presentasi: ganti sendiri saat terlihat, berhenti kalau dipilih ---------- */
   $$('.negara').forEach((el, n) => {
     const q = D.presentasi.proyek[n], isi = [...q.slide, ...(q.foto || []), ...(q.album || [])].map(s => ({ ...s, klien: q.klien, rasio: s.rasio || '16/9' }));
-    const layar = $('.layar', el), g = [...layar.children], t = $$('.roll button', el); let i = 0, auto = !tenang, dilihat = false;
+    const layar = $('.layar', el), g = [...layar.children], t = $$('.roll button', el); let i = 0, auto = true, dilihat = false;
     const muat = k => { const im = g[(k + g.length) % g.length]; if (im.dataset.src) { im.loading = 'eager'; im.src = im.dataset.src; delete im.dataset.src; } return im.decode().catch(() => {}); };
     const ganti = k => { t[i].setAttribute('aria-pressed', false); i = (k + g.length) % g.length; t[i].setAttribute('aria-pressed', true); const n = i; muat(n).then(() => { if (n !== i) return; g.forEach((x, j) => x.classList.toggle('on', j === n)); muat(n + 1); }); };
     t.forEach((b, k) => b.onclick = () => { auto = false; ganti(k); }); layar.onclick = () => tampil(i, isi);
@@ -264,7 +265,7 @@
   const foto = $('.pot img'), siap = Promise.all([document.fonts.ready, foto.decode().catch(() => {})]);
   Promise.race([siap, new Promise(r => setTimeout(r, 1800))]).then(() => {
     akar.classList.add('siap');
-    $$('.hero [data-m]').forEach((el, i) => tenang ? beres(el) : el.getBoundingClientRect().top < innerHeight * .93 ? masuk(el, 1050 + i * 110) : intip.observe(el));
+    $$('.hero [data-m]').forEach((el, i) => el.getBoundingClientRect().top < innerHeight * .93 ? masuk(el, 1050 + i * 110) : intip.observe(el));
     semuaGerak.filter(el => !hero.contains(el)).forEach(el => intip.observe(el));
   });
 })();
