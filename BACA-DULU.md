@@ -74,4 +74,4 @@ Batas Vercel Drop: 100 MB per file dan 1 GB sekali unggah. Batas total 100 MB ha
 2. Di Vercel pilih **Add New > Project**, lalu import repository itu.
 3. Framework Preset: **Other**. Build command dan output directory dikosongkan. Klik **Deploy**.
 
-Setelah online, ganti `og:image` di `index.html` dengan alamat lengkap supaya gambar pratinjau muncul saat link dibagikan.
+Websitenya online di https://hasanalbanna-portfolio.vercel.app. Kalau alamatnya berganti, ganti juga alamat di `og:image`, `og:url`, dan `canonical` pada `index.html`.
