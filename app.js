@@ -4,8 +4,8 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tautan = u => /^(https?:|mailto:|#)/.test(u) ? esc(u) : '#';
-  // tenang = pengunjung mematikan efek animasi di perangkatnya. Video, pop in, dan blur in tetap jalan (versi lembut);
-  // yang dimatikan hanya gerakan besar: pita berjalan, paralaks, dan kartu yang miring mengikuti kursor.
+  // tenang = pengunjung mematikan efek animasi di perangkatnya. Semua animasi tetap jalan;
+  // yang dimatikan hanya pergeseran latar saat menggulir (paralaks), karena itu yang bisa membuat pusing.
   const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches, akar = document.documentElement;
 
   const ik = {
@@ -149,7 +149,7 @@
   addEventListener('keydown', e => { if (e.key === 'Tab') { semuaGerak.forEach(beres); akar.classList.add('siap', 'langsung'); } });
 
   /* ---------- galeri, saringan, dialog ---------- */
-  const pindah = kerja => { if (document.startViewTransition && !tenang) document.startViewTransition(kerja); else kerja(); };
+  const pindah = kerja => { if (document.startViewTransition) document.startViewTransition(kerja); else kerja(); };
   const kelompok = $$('.kelompok'); let kategori = 'Semua';
   const susunKarya = () => kelompok.forEach(el => { const satu = kategori === el.dataset.kat, b = $('.lebih', el), buka = satu || b?.getAttribute('aria-expanded') === 'true';
     el.hidden = kategori !== 'Semua' && !satu; if (b) b.hidden = satu; $$('[data-sisa]', el).forEach(li => { li.hidden = !buka; if (buka) beres(li); }); if (satu) $$('[data-m]', el).forEach(beres); });
@@ -211,10 +211,10 @@
         el.style.zIndex = 50 - Math.round(a * 4); el.style.opacity = Math.max(0, Math.min(1, 3.7 - a)); el.style.visibility = a > 3.7 ? 'hidden' : ''; el.style.setProperty('--gelap', Math.min(.62, a * .24).toFixed(3)); });
       const c = isi[mod(Math.round(pos), n)]; if (c === kiniD) return; kiniD = c;
       li.forEach((el, k) => { el.classList.toggle('depan', k === c); el.firstChild.tabIndex = k === c ? 0 : -1; }); kecil.forEach((b, k) => { b.setAttribute('aria-pressed', k === c); });
-      const b = kecil[c], w = $('#dekKecil'); w.scrollTo({ left: b.parentNode.offsetLeft - w.clientWidth / 2 + b.offsetWidth / 2, behavior: tenang ? 'auto' : 'smooth' });
+      const b = kecil[c], w = $('#dekKecil'); w.scrollTo({ left: b.parentNode.offsetLeft - w.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
       jd.textContent = D.desain[c].judul; kt.textContent = [D.desain[c].klien, D.desain[c].tahun].filter(Boolean).join(', '); };
     const putarD = () => { const d = tujuan - pos; pos += d * .13; if (Math.abs(d) < .002) pos = tujuan; lukis(); jalanD = pos === tujuan && !mulai ? 0 : requestAnimationFrame(putarD); };
-    const ke = (p, langsung) => { tujuan = p; if (tenang || langsung) { pos = p; lukis(); } else if (!jalanD) jalanD = requestAnimationFrame(putarD); };
+    const ke = (p, langsung) => { tujuan = p; if (langsung) { pos = p; lukis(); } else if (!jalanD) jalanD = requestAnimationFrame(putarD); };
     const pilih = k => { const n = isi.length, u = isi.indexOf(k); if (u < 0) return; const p = Math.round(tujuan); let g = mod(u - p, n); if (g > n / 2) g -= n; ke(p + g); };
     dek.addEventListener('pointerdown', e => { if (e.button) return; mulai = { x: e.clientX, p: tujuan }; seret = 0; sentuh = true; });
     addEventListener('pointermove', e => { if (!mulai) return; seret = e.clientX - mulai.x; if (Math.abs(seret) > 6) { dek.classList.add('seret'); ke(mulai.p - seret / (li[0].offsetWidth * .72)); } });
@@ -225,21 +225,21 @@
     dek.addEventListener('keydown', e => { const a = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (a) { e.preventDefault(); sentuh = true; ke(Math.round(tujuan) + a); setTimeout(() => $('.depan button', dek)?.focus({ preventScroll: true }), 420); } });
     $$('[data-arah]').forEach(b => b.onclick = () => { sentuh = true; ke(Math.round(tujuan) + +b.dataset.arah); }); kecil.forEach((b, k) => b.onclick = () => { sentuh = true; pilih(k); });
     $('#saringDesain').onclick = e => { const k = e.target.closest('button')?.dataset.dk; if (!k) return; $$('#saringDesain button').forEach(b => b.setAttribute('aria-pressed', b.dataset.dk === k));
-      isi = D.desain.map((_, n) => n).filter(n => k === 'Semua' || D.desain[n].kategori === k); kecil.forEach((b, n) => b.parentNode.hidden = !isi.includes(n)); kiniD = -1; pos = tenang ? 0 : -1; ke(0); };
+      isi = D.desain.map((_, n) => n).filter(n => k === 'Semua' || D.desain[n].kategori === k); kecil.forEach((b, n) => b.parentNode.hidden = !isi.includes(n)); kiniD = -1; pos = -1; ke(0); };
     new IntersectionObserver(e => terlihat = e[0].isIntersecting, { threshold: .5 }).observe(dek);
-    if (!tenang) setInterval(() => { if (!sentuh && terlihat && !document.hidden && !$('#lihat').open) ke(Math.round(tujuan) + 1); }, 3400);
+    setInterval(() => { if (!sentuh && terlihat && !document.hidden && !$('#lihat').open) ke(Math.round(tujuan) + 1); }, 3400);
     addEventListener('resize', lukis); lukis();
   }
 
   /* ---------- dock software: ikon membesar di dekat kursor ---------- */
   const dock = $('.alat');
-  if (dock && !tenang && matchMedia('(hover:hover) and (min-width:981px)').matches) {
+  if (dock && matchMedia('(hover:hover) and (min-width:981px)').matches) {
     const ikon = $$('li', dock), atur = x => ikon.forEach(el => { const r = el.offsetLeft + el.offsetWidth / 2, j = x === null ? 1 : Math.min(1, Math.abs(x - r) / 210); el.style.setProperty('--b', (1 + (1 - j) * (1 - j) * .42).toFixed(3)); });
     dock.addEventListener('pointermove', e => atur(e.clientX - dock.getBoundingClientRect().left)); dock.addEventListener('pointerleave', () => atur(null));
   }
 
   /* ---------- kartu miring mengikuti arah kursor di atasnya ---------- */
-  if (!tenang && matchMedia('(hover:hover)').matches) $$('.suci li>:first-child, .gb, .papan li').forEach(el => {
+  if (matchMedia('(hover:hover)').matches) $$('.suci li>:first-child, .gb, .papan li').forEach(el => {
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5).toFixed(3)); el.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
     el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', 0); el.style.setProperty('--rx', 0); });
   });
@@ -252,7 +252,7 @@
   /* ---------- gerak yang mengikuti scroll dan kursor ---------- */
   const hero = $('.hero'), pot = $('.pot'), tuju = { x: 74, y: 22 }, kiniL = { x: 74, y: 22 }; let jalan = 0;
   const halus = () => { jalan = 0; const dx = tuju.x - kiniL.x, dy = tuju.y - kiniL.y; kiniL.x += dx * .07; kiniL.y += dy * .07; pot.style.setProperty('--lx', kiniL.x.toFixed(2) + '%'); pot.style.setProperty('--ly', kiniL.y.toFixed(2) + '%'); pot.style.setProperty('--gx', ((kiniL.x - 50) * -.18).toFixed(2) + 'px'); if (Math.abs(dx) + Math.abs(dy) > .2) jalan = requestAnimationFrame(halus); };
-  if (!tenang && matchMedia('(hover:hover)').matches) hero.addEventListener('pointermove', e => { const r = pot.getBoundingClientRect(); tuju.x = Math.max(-10, Math.min(110, (e.clientX - r.left) / r.width * 100)); tuju.y = Math.max(-10, Math.min(90, (e.clientY - r.top) / r.height * 100)); pot.classList.add('ikut'); if (!jalan) jalan = requestAnimationFrame(halus); });
+  if (matchMedia('(hover:hover)').matches) hero.addEventListener('pointermove', e => { const r = pot.getBoundingClientRect(); tuju.x = Math.max(-10, Math.min(110, (e.clientX - r.left) / r.width * 100)); tuju.y = Math.max(-10, Math.min(90, (e.clientY - r.top) / r.height * 100)); pot.classList.add('ikut'); if (!jalan) jalan = requestAnimationFrame(halus); });
   let tik = 0;
   function gulir() {
     tik = 0; const y = scrollY, T = innerHeight; nav.classList.toggle('turun', y > 20);
