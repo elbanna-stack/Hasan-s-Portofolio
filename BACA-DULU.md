@@ -70,10 +70,7 @@ Batas Vercel Drop: 100 MB per file dan 1 GB sekali unggah. Batas total 100 MB ha
 
 **Lewat GitHub, supaya update otomatis**
 
-1. Buat repository baru di GitHub (boleh Private). Upload isi folder ini, bukan foldernya, supaya `index.html` berada di paling luar. GitHub hanya menerima 100 file sekali upload, jadi bagi tiga, dan klik **Commit changes** di setiap bagian:
-   - Upload 1: semua file di luar folder, ditambah folder `font`, `gambar`, `ikon`, `logo`, `sertifikat` (79 file)
-   - Upload 2: folder `presentasi` (76 file)
-   - Upload 3: folder `video` (85 file, sekitar 91 MB)
+1. Kirim isi folder ini ke repository GitHub, dengan `index.html` di paling luar. Pakai GitHub Desktop atau Git, karena upload lewat browser gagal untuk folder `video` yang totalnya sekitar 91 MB.
 2. Di Vercel pilih **Add New > Project**, lalu import repository itu.
 3. Framework Preset: **Other**. Build command dan output directory dikosongkan. Klik **Deploy**.
 
