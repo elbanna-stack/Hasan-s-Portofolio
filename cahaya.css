@@ -245,7 +245,9 @@ dialog{background:linear-gradient(160deg,#10309e,#0a1a5c 45%,#070f38)}
 
 /* ---------- beranda: PORT dan Folio satu kata selebar halaman, orangnya tepat di tengah ---------- */
 /* --w = lebar isi, --f = ukuran huruf. Seluruh kata lebarnya 6.16 kali ukuran huruf. */
-.hero{container-type:inline-size;--w:min(1240px,100vw - 48px)}.hero .wadah{--w:min(1240px,100cqw - 48px)}
+/* --pw lebar halaman; Safari lama belum mengenal cqw, jadi memakai vw */
+.hero{--pw:100vw}@supports(width:1cqw){.hero .wadah{--pw:100cqw}}
+.hero{container-type:inline-size;--w:min(1240px,100vw - 48px)}.hero .wadah{--w:min(1240px,var(--pw) - 48px)}
 .hero,.hero .wadah{--f:calc(var(--w)/6.16);--tj:calc(var(--f)*.98)}
 .judul{gap:0;align-items:stretch;height:var(--tj);font-size:var(--f);letter-spacing:0;line-height:1}
 .port{position:relative;z-index:1;flex:none;width:3.83em;display:flex;align-items:center;justify-content:center}
@@ -281,7 +283,7 @@ dialog{background:linear-gradient(160deg,#10309e,#0a1a5c 45%,#070f38)}
 @media(min-width:981px) and (max-width:1180px){.hero,.hero .wadah{--H:clamp(min(766px,var(--w)*.8),100svh,min(1080px,var(--w)*.8));--ob:calc(var(--w)*.48);--sisi:calc(var(--w)*.256)}.tubuh{-webkit-mask:linear-gradient(#000 80%,#0000 98%);mask:linear-gradient(#000 80%,#0000 98%)}.sapa{font-size:16.5px}.peran{font-size:16px}.intro{font-size:15px}.kiri .aksi{gap:8px}.kiri .aksi .tombol{padding-inline:8px;min-height:48px;font-size:14.5px}.kanan li>span{font-size:14.5px}.kanan li{gap:0 12px}}
 @media(min-width:1181px) and (max-height:790px){.kiri h1{font-size:calc(var(--sisi)/5.6)}.sapa{margin-bottom:5px}.peran{margin:9px 0 5px;font-size:17px}.intro{font-size:15.5px;margin-bottom:16px}}
 /* layar lebar: isi beranda dan menu ikut melebar */
-@media(min-width:1500px){.hero{--w:min(100vw - 96px,clamp(1240px,150svh,1560px))}.hero .wadah{--w:min(100cqw - 96px,clamp(1240px,150svh,1560px));width:var(--w)}.nav{padding-inline:max(48px,(100% - clamp(1240px,150svh,1560px))/2)}.hero .urat{left:max(48px,(100% - clamp(1240px,150svh,1560px))/2)}}@media(min-width:1500px) and (min-height:860px){.intro{font-size:18px}}
+@media(min-width:1500px){.hero{--w:min(100vw - 96px,clamp(1240px,150svh,1560px))}.hero .wadah{--w:min(var(--pw) - 96px,clamp(1240px,150svh,1560px));width:var(--w)}.nav{padding-inline:max(48px,(100% - clamp(1240px,150svh,1560px))/2)}.hero .urat{left:max(48px,(100% - clamp(1240px,150svh,1560px))/2)}}@media(min-width:1500px) and (min-height:860px){.intro{font-size:18px}}
 /* HP dan tablet */
 @media(max-width:980px){
  .judul{margin-top:100px}.tunjuk{left:calc(var(--f)*3.74)}.orang{width:min(112%,660px);margin:calc(var(--f)*-.02) 0 0;left:50%;translate:-50% 0}
@@ -291,7 +293,7 @@ dialog{background:linear-gradient(160deg,#10309e,#0a1a5c 45%,#070f38)}
  .tebar .t1{--m:7deg;left:calc(50% + var(--fw)*.2);top:calc(var(--y) + var(--fw)*.15)}.tebar .t2{--m:-9deg;left:calc(50% - var(--fw)*.5);top:calc(var(--y) + var(--fw)*.08)}.tebar .t3{--l:calc(var(--fw)*.26);--m:-5deg;left:calc(50% + var(--fw)*.235);top:calc(var(--y) + var(--fw)*.47)}
  .kanan{grid-template-columns:1fr;gap:0;padding-top:0;border-top:0}.kanan li{display:grid;grid-template-columns:5.6rem 1fr;gap:16px;align-items:center;padding:13px 0;border-top:1px solid #ffffff33}.kanan b{font-size:2.5rem}.kanan li>span{font-size:16px;margin:0;text-wrap:balance}
 }
-@media(max-width:760px){.hero .wadah{--w:calc(100cqw - 40px)}}
+@media(max-width:760px){.hero .wadah{--w:calc(var(--pw) - 40px)}}
 /* jendela detail mengikuti rasio video, tanpa bidang hitam di samping */
 @media(min-width:761px){
  dialog.lebar{--m:76svh;width:max(min(460px,100vw - 32px),min(1000px,100vw - 32px,var(--m)*var(--ra)))}
